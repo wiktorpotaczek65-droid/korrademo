@@ -1,0 +1,984 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>KÖRRA — twoje sąsiedzkie asian bistro · Warszawa</title>
+<meta name="description" content="KÖRRA. Asian bistro & natural wine na Poznańskiej. Gyoza, bao, tom yum, naturalne wina." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Serif+Display:ital@0;1&family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Noto+Serif+JP:wght@700;900&family=Caveat:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --teal:        #176d72;
+  --teal-deep:   #0f4f54;
+  --teal-soft:   rgba(23,109,114,.18);
+  --cream:       #f5ecd4;
+  --cream-2:     #ece1c3;
+  --white:       #fffdf6;
+  --ink:         #1a1310;
+  --ink-2:       #2c2520;
+  --ink-soft:    #524338;
+  --ink-faint:   rgba(26,19,16,.55);
+  --line:        rgba(26,19,16,.14);
+  --line-strong: rgba(26,19,16,.32);
+  --yellow:      #f0c83a;
+  --yellow-deep: #d6a92a;
+  --red:         #c83823;
+  --red-deep:    #962416;
+  --orange:      #e87b4a;
+
+  --shadow-card: 0 14px 36px -12px rgba(15,79,84,.28), 0 1px 0 rgba(26,19,16,.06);
+  --shadow-pop:  0 22px 48px -14px rgba(15,79,84,.4), 0 2px 0 rgba(26,19,16,.08);
+  --shadow-stick:0 6px 14px -2px rgba(26,19,16,.22), 0 1px 0 rgba(26,19,16,.12);
+
+  --r-xl: 36px;
+  --r-lg: 24px;
+  --r-md: 16px;
+  --r-sm: 10px;
+
+  --ease-out:    cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+
+  --display: "Anton", Impact, sans-serif;
+  --serif:   "DM Serif Display","Times New Roman",serif;
+  --sans:    "Inter Tight",-apple-system,sans-serif;
+  --mono:    "JetBrains Mono",ui-monospace,monospace;
+  --jp:      "Noto Serif JP","DM Serif Display",serif;
+  --hand:    "Caveat",cursive;
+
+  --pad: clamp(20px, 4vw, 56px);
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--teal);color:var(--ink)}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--sans);font-weight:400;line-height:1.5;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+  padding-top:84px;
+}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--yellow);color:var(--ink)}
+
+/* ───── big background type (peeks out behind cream wrap) ───── */
+.bigtype{
+  position:absolute;font-family:var(--display);
+  color:var(--yellow);letter-spacing:-.02em;line-height:.9;
+  pointer-events:none;user-select:none;z-index:0;
+  text-transform:uppercase;
+  text-shadow: 0 4px 0 var(--yellow-deep);
+}
+.bigtype.t1{top:-2px;left:-3vw;font-size:clamp(80px,16vw,260px);white-space:nowrap}
+.bigtype.t2{font-size:clamp(60px,11vw,180px);top:48vh;right:-3vw;white-space:nowrap}
+.bigtype.t3{font-size:clamp(70px,14vw,220px);left:-3vw;white-space:nowrap}
+
+/* ───── floating nav ───── */
+.nav{
+  position:fixed;top:14px;left:14px;right:14px;z-index:100;
+  display:grid;grid-template-columns: auto 1fr auto;gap:14px;align-items:center;
+  padding:6px 8px 6px 22px;
+  background: rgba(245,236,212,.86);
+  -webkit-backdrop-filter: blur(18px) saturate(1.15);
+  backdrop-filter: blur(18px) saturate(1.15);
+  border:1.5px solid var(--ink);
+  border-radius:999px;
+  box-shadow: 0 14px 32px -10px rgba(15,79,84,.35), inset 0 1px 0 rgba(255,255,255,.5);
+}
+.nav__brand{display:inline-flex;align-items:baseline;gap:8px;padding:0 6px;color:var(--ink)}
+.nav__brand b{font-family:var(--display);font-size:24px;line-height:1;letter-spacing:.02em}
+.nav__brand sup{font-family:var(--jp);font-size:14px;color:var(--red);line-height:1;font-weight:900}
+.nav__links{position:relative;display:flex;align-items:center;justify-content:center;gap:2px}
+.nav__links .pill{
+  position:relative;z-index:2;padding:10px 16px;font-size:13px;font-weight:600;letter-spacing:.04em;
+  color:var(--ink);border-radius:999px;text-transform:uppercase;
+  transition:color 220ms var(--ease-out);
+}
+.nav__indicator{
+  position:absolute;top:50%;left:0;height:36px;width:0;background:var(--ink);
+  border-radius:999px;z-index:1;pointer-events:none;opacity:0;
+  transform:translate(0,-50%);
+  transition:transform 380ms var(--ease-out),width 380ms var(--ease-out),opacity 240ms var(--ease-out);
+}
+.nav__links:hover .pill{color:var(--ink-soft)}
+.nav__links .pill:hover{color:var(--cream)}
+.nav__right{display:flex;align-items:center;gap:8px}
+.status-pill{
+  display:inline-flex;align-items:center;gap:8px;padding:8px 14px;
+  background:rgba(26,19,16,.06);border:1px solid var(--line);border-radius:999px;
+  font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);
+}
+.status-pill .dot{width:7px;height:7px;border-radius:50%;background:#3aa766;animation:pulse 2.4s var(--ease-out) infinite}
+.status-pill em{font-style:normal;color:var(--ink);font-weight:700}
+.status-pill[data-open="0"] .dot{background:var(--red);animation:none}
+
+.cta-pill{
+  display:inline-flex;align-items:center;gap:10px;padding:14px 22px;
+  background:var(--ink);color:var(--cream);
+  border-radius:999px;font-family:var(--sans);font-size:14px;font-weight:700;letter-spacing:.04em;
+  text-transform:uppercase;
+  transition:background 240ms var(--ease-out),transform 160ms var(--ease-out);
+  border:2px solid var(--ink);
+}
+.cta-pill:hover{background:var(--red);border-color:var(--red)}
+.cta-pill:active{transform:scale(.97)}
+.cta-pill svg{transition:transform 320ms var(--ease-out)}
+.cta-pill:hover svg{transform:translateX(4px)}
+.cta-pill.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.cta-pill.ghost:hover{background:var(--ink);color:var(--cream)}
+.cta-pill.red{background:var(--red);border-color:var(--red);color:var(--cream)}
+.cta-pill.red:hover{background:var(--red-deep);border-color:var(--red-deep)}
+.cta-pill.sm{padding:10px 16px;font-size:12px}
+
+.nav .cta-pill{padding:11px 18px;font-size:12px}
+
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(58,167,102,0)}}
+
+@media (max-width:900px){.nav__links{display:none}}
+@media (max-width:760px){
+  .nav{top:10px;left:10px;right:10px;grid-template-columns:1fr auto;padding:6px 8px 6px 16px}
+  .status-pill{display:none}
+  .nav .cta-pill{padding:10px 14px;font-size:11px}
+}
+
+/* ───── cream wrap (the "card" everything sits in) ───── */
+.wrap{
+  position:relative;z-index:1;
+  margin: 0 14px 14px;
+  background:var(--cream);
+  border:2px solid var(--ink);
+  border-radius:var(--r-xl);
+  overflow:hidden;
+  box-shadow: var(--shadow-pop);
+  background-image:
+    linear-gradient(rgba(23,109,114,.10) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(23,109,114,.10) 1px, transparent 1px);
+  background-size: 64px 64px;
+  background-position: 0 0;
+}
+@media (max-width:760px){
+  .wrap{margin:0 10px 10px;border-radius:24px}
+}
+
+/* ───── HERO ───── */
+.hero{
+  position:relative;padding: clamp(40px,7vw,90px) var(--pad) clamp(50px,7vw,90px);
+  text-align:center;
+  border-bottom:2px solid var(--ink);
+}
+.hero__lab{
+  font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--teal-deep);font-weight:700;margin-bottom:18px;
+}
+.hero__lab::before,.hero__lab::after{content:"·";margin:0 8px;color:var(--ink-faint)}
+.hero__title{
+  font-family:var(--display);font-size:clamp(54px,9.5vw,168px);line-height:.88;letter-spacing:-.01em;
+  color:var(--ink);text-transform:uppercase;
+  max-width:14ch;margin:0 auto;
+}
+.hero__title .it{font-family:var(--serif);font-style:italic;color:var(--red);text-transform:none;letter-spacing:-.02em}
+.hero__title .word{display:inline-block;opacity:0;transform:translateY(40px);transition:opacity 700ms var(--ease-out),transform 800ms var(--ease-out)}
+.hero__title .word.in{opacity:1;transform:none}
+
+.hero__plate{
+  position:relative;width:min(82%, 720px);aspect-ratio: 16/8;margin: clamp(28px,4vw,56px) auto 0;
+  border-radius:200px / 140px;
+  background:
+    radial-gradient(ellipse 30% 80% at 22% 60%, #c83823 0%, #6e1810 70%),
+    radial-gradient(ellipse 35% 75% at 50% 55%, #c47a1a 0%, #8a4810 75%),
+    radial-gradient(ellipse 30% 75% at 78% 60%, #4a5828 0%, #1f2410 75%),
+    linear-gradient(180deg, #d8c79f 0%, #a88a52 100%);
+  box-shadow: 0 30px 50px -12px rgba(15,79,84,.4), inset 0 -8px 14px rgba(0,0,0,.2);
+  overflow:hidden;
+}
+.hero__plate::before{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(ellipse at 30% 25%, rgba(255,255,255,.35), transparent 50%);
+}
+.hero__plate::after{
+  content:"湯";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  font-family:var(--jp);font-size:120px;color:rgba(255,255,255,.15);font-weight:900;
+}
+.hero__chopsticks{
+  position:absolute;left:50%;top:50%;width:60%;height:6px;
+  background:linear-gradient(90deg, #5a3818 0%, #8a5a28 100%);
+  transform: translate(-50%,-50%) rotate(-12deg);
+  border-radius:3px;
+  box-shadow: 0 4px 8px rgba(0,0,0,.3);
+}
+.hero__chopsticks::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg, #5a3818 0%, #8a5a28 100%);transform:translateY(14px) rotate(2deg);border-radius:3px;box-shadow:0 4px 8px rgba(0,0,0,.3)}
+
+.hero__cta{margin-top:clamp(28px,4vw,48px);display:inline-flex;flex-wrap:wrap;gap:10px;justify-content:center}
+
+.hero__seal{
+  position:absolute;right:clamp(18px,3vw,46px);bottom:clamp(18px,3vw,46px);
+  width:120px;height:120px;border-radius:50%;
+  background:var(--red);color:var(--cream);
+  display:grid;place-items:center;
+  box-shadow:var(--shadow-pop);
+  animation:spin 22s linear infinite;
+}
+.hero__seal svg{width:100%;height:100%}
+.hero__seal::after{
+  content:"居";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  font-family:var(--jp);font-size:32px;color:var(--cream);font-weight:900;
+  animation:spin 22s linear infinite reverse;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+@media (max-width:760px){
+  .hero__seal{width:88px;height:88px;right:14px;bottom:14px}
+  .hero__seal::after{font-size:22px}
+  .hero__plate{aspect-ratio:16/9;width:94%}
+}
+
+/* ───── popular dishes ───── */
+.popular{
+  position:relative;padding: clamp(40px,6vw,80px) var(--pad);
+  border-bottom:2px solid var(--ink);
+}
+.section-head{
+  display:grid;grid-template-columns: 1fr auto;gap:24px;align-items:end;margin-bottom:36px;
+}
+.section-head h2{
+  font-family:var(--display);font-size:clamp(40px,6vw,96px);line-height:.92;letter-spacing:-.005em;
+  color:var(--ink);text-transform:uppercase;
+}
+.section-head h2 .it{font-family:var(--serif);font-style:italic;color:var(--red);text-transform:none;letter-spacing:-.02em}
+.section-head .lead{font-size:14px;color:var(--ink-soft);max-width:38ch;line-height:1.55}
+@media (max-width:760px){.section-head{grid-template-columns:1fr}}
+
+.dishes{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media (max-width:1000px){.dishes{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:600px){.dishes{grid-template-columns:1fr}}
+
+.dish{
+  position:relative;background:var(--white);
+  border:2px solid var(--ink);border-radius:var(--r-xl);
+  padding:24px;display:flex;flex-direction:column;align-items:center;text-align:center;
+  box-shadow: 0 10px 0 -2px var(--ink), 0 12px 24px -8px rgba(15,79,84,.3);
+  transition:transform 320ms var(--ease-out), box-shadow 320ms var(--ease-out);
+}
+.dish:hover{transform:translateY(-4px);box-shadow:0 14px 0 -2px var(--ink), 0 18px 32px -10px rgba(15,79,84,.4)}
+
+.dish__photo{
+  position:relative;width:80%;aspect-ratio:1;border-radius:50%;
+  border:3px solid var(--ink);overflow:hidden;
+  box-shadow: 0 8px 24px -6px rgba(15,79,84,.4);
+  margin-bottom:18px;
+}
+.dish__art{position:absolute;inset:0;transition:transform 1200ms var(--ease-out)}
+.dish:hover .dish__art{transform:scale(1.1)}
+
+.dish__badge{
+  position:absolute;top:8px;right:14px;z-index:3;
+  display:inline-flex;align-items:center;gap:6px;padding:8px 14px;
+  background:var(--yellow);color:var(--ink);
+  border:2px solid var(--ink);border-radius:999px;
+  font-family:var(--display);font-size:14px;letter-spacing:.04em;text-transform:uppercase;
+  transform:rotate(6deg);box-shadow:var(--shadow-stick);
+}
+.dish__badge.red{background:var(--red);color:var(--cream)}
+.dish__badge.green{background:#9ab57d;color:var(--ink)}
+
+.dish__name{
+  font-family:var(--display);font-size:26px;line-height:1;letter-spacing:.005em;
+  color:var(--ink);text-transform:uppercase;margin-bottom:6px;
+}
+.dish__name .jp{display:block;font-family:var(--jp);font-size:14px;color:var(--red);margin-top:6px;letter-spacing:.04em;font-weight:700}
+.dish__ing{font-family:var(--mono);font-size:11px;line-height:1.55;color:var(--ink-soft);letter-spacing:.04em;text-transform:uppercase;margin-bottom:14px}
+.dish__ing b{color:var(--ink);font-weight:700}
+.dish__price{font-family:var(--display);font-size:18px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink);margin-top:auto}
+.dish__price b{color:var(--red);font-size:24px;letter-spacing:0}
+.dish__price small{display:block;font-family:var(--mono);font-size:10px;color:var(--ink-faint);font-weight:500;letter-spacing:.14em;margin-top:4px;text-transform:uppercase}
+
+/* gradient art for plates */
+.gA{background:radial-gradient(circle at 30% 30%, #d6432e 0%, #5a1410 70%, #2a0e0c 100%)}
+.gB{background:radial-gradient(circle at 60% 50%, #c47a1a 0%, #6a3010 75%, #2c1408 100%)}
+.gC{background:radial-gradient(circle at 50% 60%, #4a5828 0%, #232c12 80%)}
+.gD{background:radial-gradient(circle at 50% 50%, #d8c79f 0%, #5d4a32 80%)}
+.gE{background:radial-gradient(circle at 40% 40%, #e87b4a 0%, #7a2818 80%)}
+.gF{background:radial-gradient(circle at 60% 50%, #f0c83a 0%, #8a5a18 75%, #2c1c08 100%)}
+.gG{background:radial-gradient(circle at 50% 50%, #6e2a18 0%, #1a0a08 80%)}
+
+/* ───── value strip ───── */
+.values{
+  padding: clamp(32px,5vw,60px) var(--pad);
+  border-bottom:2px solid var(--ink);
+  background:var(--cream-2);
+}
+.values__grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media (max-width:900px){.values__grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:540px){.values__grid{grid-template-columns:1fr}}
+.value{
+  background:var(--white);border:2px solid var(--ink);border-radius:var(--r-lg);padding:20px;
+  display:flex;flex-direction:column;gap:10px;
+  box-shadow: 0 6px 0 -2px var(--ink);
+  transition:transform 240ms var(--ease-out);
+}
+.value:hover{transform:translate(-2px,-2px);box-shadow: 0 8px 0 -2px var(--ink)}
+.value .ico{
+  width:40px;height:40px;border-radius:50%;background:var(--yellow);
+  display:grid;place-items:center;font-family:var(--jp);font-size:20px;font-weight:900;color:var(--ink);
+  border:2px solid var(--ink);
+}
+.value h4{font-family:var(--display);font-size:22px;line-height:1;letter-spacing:.005em;text-transform:uppercase}
+.value p{font-size:13px;color:var(--ink-soft);line-height:1.5}
+
+/* ───── menu card ───── */
+.menu{
+  padding: clamp(40px,6vw,80px) var(--pad);
+  border-bottom:2px solid var(--ink);
+  position:relative;
+}
+.menu__tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.menu__tabs .pill{
+  padding:10px 16px;border:2px solid var(--ink);border-radius:999px;
+  background:var(--white);color:var(--ink);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  transition:background 240ms var(--ease-out),color 240ms var(--ease-out);
+  cursor:pointer;
+}
+.menu__tabs .pill.active,.menu__tabs .pill:hover{background:var(--ink);color:var(--cream)}
+
+.menu__list{
+  display:grid;grid-template-columns:1fr 1fr;gap:0;
+  background:var(--white);border:2px solid var(--ink);border-radius:var(--r-xl);overflow:hidden;
+  box-shadow: 0 12px 0 -2px var(--ink);
+}
+@media (max-width:760px){.menu__list{grid-template-columns:1fr}}
+.mitem{
+  display:grid;grid-template-columns: minmax(0,1fr) auto;gap:14px;align-items:start;
+  padding:18px 22px;border-right:1px dashed var(--line);border-bottom:1px dashed var(--line);
+}
+.mitem:nth-child(2n){border-right:0}
+@media (max-width:760px){.mitem{border-right:0}}
+.mitem__name{font-family:var(--display);font-size:22px;line-height:1;letter-spacing:.01em;text-transform:uppercase;color:var(--ink)}
+.mitem__name .jp{font-family:var(--jp);font-size:13px;color:var(--red);font-weight:700;margin-left:6px;letter-spacing:.04em}
+.mitem__name .tag{display:inline-block;font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:.14em;padding:2px 6px;background:var(--yellow);color:var(--ink);border-radius:4px;margin-left:6px;vertical-align:3px;border:1px solid var(--ink);text-transform:uppercase}
+.mitem__name .tag.r{background:var(--red);color:var(--cream)}
+.mitem__name .tag.v{background:#9ab57d;color:var(--ink)}
+.mitem__desc{font-size:12.5px;color:var(--ink-soft);line-height:1.55;grid-column:1/-1;margin-top:6px}
+.mitem__price{font-family:var(--display);font-size:24px;color:var(--red);letter-spacing:0;line-height:1;white-space:nowrap}
+
+/* ───── reviews ───── */
+.reviews{
+  padding: clamp(40px,6vw,80px) var(--pad);
+  border-bottom:2px solid var(--ink);
+  background:var(--teal);color:var(--cream);
+  position:relative;overflow:hidden;
+}
+.reviews .section-head h2{color:var(--cream)}
+.reviews .section-head h2 .it{color:var(--yellow)}
+.reviews .section-head .lead{color:rgba(245,236,212,.75)}
+
+.review-rail{
+  position:relative;overflow:hidden;padding:6px 0;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 4%, #000 96%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 4%, #000 96%, transparent 100%);
+}
+.review-track{
+  display:flex;gap:18px;width:max-content;
+  animation: review-slide 60s linear infinite;
+  will-change: transform;
+}
+@keyframes review-slide{ to{ transform: translateX(calc(-50% - 9px)) } }
+
+.review{
+  flex: 0 0 360px;
+  background:var(--cream);color:var(--ink);
+  border:2px solid var(--ink);border-radius:var(--r-lg);padding:24px;
+  display:flex;flex-direction:column;gap:14px;
+  box-shadow: 0 8px 0 -2px var(--ink);
+  position:relative;
+}
+.review .stars{font-family:var(--display);font-size:20px;color:var(--red);letter-spacing:0}
+.review p{font-family:var(--serif);font-size:18px;line-height:1.4;font-style:italic}
+.review .who{display:flex;align-items:center;gap:10px;margin-top:auto}
+.review .ava{width:36px;height:36px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font-family:var(--display);font-size:14px;background:var(--yellow);color:var(--ink)}
+.review .ava.r{background:var(--red);color:var(--cream)}
+.review .ava.g{background:#9ab57d}
+.review .who b{font-size:14px;font-weight:700;display:block}
+.review .who small{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--ink-faint);text-transform:uppercase;font-weight:500}
+
+/* ───── wine ───── */
+.wine{
+  padding:clamp(40px,6vw,80px) var(--pad);
+  border-bottom:2px solid var(--ink);
+}
+.wine__main{
+  display:grid;grid-template-columns: 1.1fr 1fr;gap:0;
+  background:var(--white);border:2px solid var(--ink);border-radius:var(--r-xl);overflow:hidden;
+  box-shadow:0 12px 0 -2px var(--ink);
+  margin-bottom:24px;
+}
+@media (max-width:900px){.wine__main{grid-template-columns:1fr}}
+
+.wine__viz{
+  position:relative;aspect-ratio:5/4;display:grid;place-items:center;
+  background: radial-gradient(circle at 50% 100%,rgba(200,56,35,.18) 0%,transparent 60%), var(--cream);
+  border-right:2px solid var(--ink);overflow:hidden;
+  padding:8%;
+}
+@media (max-width:900px){.wine__viz{border-right:0;border-bottom:2px solid var(--ink);aspect-ratio:4/3;padding:6%}}
+@media (max-width:560px){.wine__viz{aspect-ratio:5/4;padding:4%}}
+.bottle{
+  position:relative;width:14%;height:76%;
+  background:linear-gradient(180deg,#2a1a14 0%,#5a1a18 35%,#2a0e0c 100%);
+  border-radius:22% 22% 14% 14% / 6% 6% 4% 4%;
+  box-shadow: inset -8px 0 18px rgba(0,0,0,.45), inset 8px 0 18px rgba(255,255,255,.04), 0 22px 36px rgba(15,79,84,.35);
+  transform-style:preserve-3d;transition:transform 600ms var(--ease-out);
+}
+.bottle::before{content:"";position:absolute;left:50%;top:-12%;width:38%;height:18%;background:inherit;transform:translateX(-50%);border-radius:30% 30% 0 0}
+.bottle::after{content:"";position:absolute;left:50%;top:-15%;width:42%;height:4%;background:#1a0e0a;transform:translateX(-50%)}
+.bottle__label{position:absolute;left:8%;right:8%;top:32%;height:36%;background:var(--cream);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8%;box-shadow:0 0 0 1px rgba(0,0,0,.06)}
+.bottle__label .jp{font-family:var(--jp);font-size:11%;color:var(--red);letter-spacing:.04em;font-weight:900}
+.bottle__label .name{font-family:var(--serif);font-size:18%;line-height:1;margin:6% 0;font-style:italic}
+.bottle__label .meta{font-family:var(--mono);font-size:7.5%;letter-spacing:.18em;text-transform:uppercase;color:#666}
+.bottle__sticker{
+  position:absolute;left:14%;top:14%;width:22%;aspect-ratio:1;border-radius:50%;
+  background:var(--red);color:var(--cream);display:grid;place-items:center;
+  font-family:var(--jp);font-size:16%;font-weight:900;transform:rotate(-14deg);box-shadow:var(--shadow-stick);z-index:2;
+}
+
+.wine__info{padding:32px;display:flex;flex-direction:column;gap:12px}
+.wine__info .label{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--red);font-weight:700}
+.wine__info h3{font-family:var(--display);font-size:clamp(32px,4.4vw,52px);line-height:.95;letter-spacing:.005em;text-transform:uppercase;color:var(--ink)}
+.wine__info h3 .it{font-family:var(--serif);font-style:italic;color:var(--red);text-transform:none;letter-spacing:-.02em}
+.wine__info p{color:var(--ink-soft);line-height:1.6;font-size:14px;max-width:42ch}
+.wine__notes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.wine__notes div{background:var(--cream-2);border:2px solid var(--ink);border-radius:var(--r-md);padding:10px 14px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--ink-faint);text-transform:uppercase}
+.wine__notes div b{display:block;font-family:var(--sans);font-weight:700;color:var(--ink);font-size:14px;letter-spacing:.02em;text-transform:none;margin-top:2px}
+.wine__price{
+  display:flex;justify-content:space-between;align-items:baseline;gap:14px;
+  padding:14px 18px;background:var(--yellow);border:2px solid var(--ink);border-radius:var(--r-md);
+  font-family:var(--display);font-size:18px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink);
+  margin-top:10px;
+}
+.wine__price b{font-size:32px;color:var(--red);letter-spacing:0}
+
+.wine__rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:none;cursor:grab}
+.wine__rail:active{cursor:grabbing}
+.wine__rail::-webkit-scrollbar{display:none}
+.winecard{
+  flex:0 0 240px;scroll-snap-align:start;
+  background:var(--white);border:2px solid var(--ink);border-radius:var(--r-lg);
+  padding:18px;display:flex;flex-direction:column;gap:8px;
+  box-shadow: 0 6px 0 -2px var(--ink);
+  transition:transform 280ms var(--ease-out);
+}
+.winecard:hover{transform:translateY(-4px)}
+.winecard .country{font-family:var(--mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--red);font-weight:700}
+.winecard h4{font-family:var(--display);font-size:22px;line-height:1;letter-spacing:.005em;text-transform:uppercase}
+.winecard h4 em{font-family:var(--serif);font-style:italic;color:var(--red);text-transform:none}
+.winecard .style{font-size:12px;color:var(--ink-soft);line-height:1.4}
+.winecard .price{margin-top:auto;display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--ink-faint);letter-spacing:.1em;text-transform:uppercase;padding-top:8px;border-top:1px dashed var(--line)}
+.winecard .price b{color:var(--ink);font-family:var(--display);font-size:18px;letter-spacing:.02em}
+
+/* ───── atmosphere ───── */
+.atmo{
+  padding: clamp(40px,6vw,80px) var(--pad);
+  border-bottom:2px solid var(--ink);
+  position:relative;
+}
+.atmo__grid{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:120px;gap:14px}
+.atmo__cell{
+  position:relative;border:2px solid var(--ink);border-radius:var(--r-lg);overflow:hidden;
+  box-shadow: 0 6px 0 -2px var(--ink);
+}
+.atmo__cell .ph{position:absolute;inset:0;transition:transform 1000ms var(--ease-out)}
+.atmo__cell:hover .ph{transform:scale(1.06)}
+.atmo__cell::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(26,19,16,.7) 100%)}
+.atmo__cell .cap{
+  position:absolute;left:14px;bottom:10px;z-index:2;
+  font-family:var(--display);font-size:18px;letter-spacing:.02em;color:var(--cream);text-transform:uppercase;
+}
+.atmo__cell .cap small{display:block;font-family:var(--mono);font-size:10px;color:var(--yellow);letter-spacing:.18em;font-weight:700}
+
+.a-1{grid-column:1/span 7;grid-row:span 3}
+.a-2{grid-column:8/span 5;grid-row:span 2}
+.a-3{grid-column:8/span 5;grid-row:span 2}
+.a-4{grid-column:1/span 4;grid-row:span 2}
+.a-5{grid-column:5/span 4;grid-row:span 2}
+.a-6{grid-column:9/span 4;grid-row:span 2}
+@media (max-width:760px){.atmo__grid > *{grid-column:1/-1 !important}}
+
+/* sticker on atmo */
+.atmo__sticker{
+  position:absolute;top:30%;right:6%;z-index:5;
+  width:120px;height:120px;border-radius:50%;
+  background:var(--yellow);color:var(--ink);border:2px solid var(--ink);
+  display:grid;place-items:center;font-family:var(--display);font-size:28px;text-align:center;line-height:.9;letter-spacing:.02em;
+  text-transform:uppercase;transform:rotate(-8deg);box-shadow:var(--shadow-pop);
+  animation:wobble 5s var(--ease-in-out) infinite;
+}
+@keyframes wobble{50%{transform:rotate(4deg) scale(1.04)}}
+@media (max-width:760px){.atmo__sticker{width:80px;height:80px;font-size:18px;top:auto;bottom:14px;right:14px}}
+
+/* ───── visit (booking + hours cards) ───── */
+.visit{
+  padding:clamp(40px,6vw,80px) var(--pad);
+  border-bottom:2px solid var(--ink);
+}
+.visit__grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:900px){.visit__grid{grid-template-columns:1fr}}
+
+.vc{
+  background:var(--white);border:2px solid var(--ink);border-radius:var(--r-xl);
+  padding:28px;display:flex;flex-direction:column;gap:14px;
+  box-shadow: 0 12px 0 -2px var(--ink);
+  position:relative;
+}
+.vc h3{font-family:var(--display);font-size:clamp(32px,4.4vw,48px);line-height:.95;letter-spacing:.005em;text-transform:uppercase}
+.vc h3 .it{font-family:var(--serif);font-style:italic;color:var(--red);text-transform:none}
+
+.fact{display:grid;grid-template-columns:120px 1fr;gap:14px;align-items:start;padding:12px 0;border-bottom:1px dashed var(--line)}
+.fact:last-child{border-bottom:0}
+.fact .k{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-faint);font-weight:700;padding-top:4px}
+.fact .v{font-family:var(--serif);font-size:20px;font-style:italic;line-height:1.2;color:var(--ink)}
+.fact .v small{display:block;font-family:var(--sans);font-style:normal;font-size:12px;color:var(--ink-soft);margin-top:4px;font-weight:500;letter-spacing:.02em}
+
+.hours{font-family:var(--mono);font-size:13px;color:var(--ink-soft);letter-spacing:.04em}
+.hours .hr{display:grid;grid-template-columns:1fr auto;gap:12px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.hours .hr:last-child{border-bottom:0}
+.hours .hr.today{color:var(--ink);font-weight:700;background:var(--yellow);margin: 0 -28px;padding: 8px 28px;border-bottom-color:var(--ink)}
+.hours .hr.today .day::before{content:"●";color:var(--red);margin-right:8px;font-size:10px;vertical-align:middle}
+
+.map{
+  height:140px;border-radius:var(--r-md);border:2px solid var(--ink);
+  background:
+    linear-gradient(0deg, transparent 49%, rgba(26,19,16,.16) 50%, transparent 51%) 0 0/100% 22px,
+    linear-gradient(90deg, transparent 49%, rgba(26,19,16,.16) 50%, transparent 51%) 0 0/22px 100%,
+    var(--cream-2);
+  position:relative;overflow:hidden;
+}
+.map::before{
+  content:"";position:absolute;left:50%;top:50%;width:14px;height:14px;border-radius:50%;
+  background:var(--red);transform:translate(-50%,-50%);
+  box-shadow: 0 0 0 4px rgba(200,56,35,.25), 0 0 0 12px rgba(200,56,35,.12);
+}
+.map::after{
+  content:"Poznańska 11";position:absolute;left:50%;top:50%;
+  transform:translate(-50%,calc(-50% - 24px));
+  background:var(--ink);color:var(--cream);font-family:var(--mono);font-size:10px;letter-spacing:.16em;padding:4px 8px;text-transform:uppercase;font-weight:700;border-radius:4px;
+}
+
+/* ───── newsletter / cta block ───── */
+.newsletter{
+  padding:clamp(40px,6vw,80px) var(--pad);
+  background:var(--red);color:var(--cream);text-align:center;
+  border-bottom:2px solid var(--ink);
+  position:relative;overflow:hidden;
+}
+.newsletter h2{font-family:var(--display);font-size:clamp(38px,6vw,84px);line-height:.95;letter-spacing:.005em;text-transform:uppercase;max-width:14ch;margin:0 auto 14px}
+.newsletter h2 .it{font-family:var(--serif);font-style:italic;color:var(--yellow);text-transform:none}
+.newsletter p{max-width:48ch;margin:0 auto 28px;font-size:14px;color:rgba(245,236,212,.85);line-height:1.55}
+.news-form{display:inline-flex;align-items:stretch;background:var(--cream);border:2px solid var(--ink);border-radius:999px;padding:6px;box-shadow:var(--shadow-pop)}
+.news-form input{flex:1;padding:12px 18px;background:transparent;border:0;outline:0;font-family:var(--sans);color:var(--ink);font-size:14px;min-width:0;width:240px}
+.news-form input::placeholder{color:var(--ink-faint)}
+.news-form button{padding:10px 22px;background:var(--ink);color:var(--cream);border-radius:999px;font-family:var(--sans);font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;transition:background 220ms var(--ease-out)}
+.news-form button:hover{background:var(--red-deep)}
+@media (max-width:560px){.news-form{flex-direction:column;border-radius:var(--r-lg)}.news-form input{text-align:center}.news-form button{border-radius:999px}}
+
+/* ───── footer ───── */
+.foot{
+  padding:36px var(--pad) 18px;background:var(--ink);color:var(--cream);
+  position:relative;overflow:hidden;
+}
+.foot__top{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px;padding-bottom:32px;border-bottom:1px solid rgba(245,236,212,.18)}
+@media (max-width:760px){.foot__top{grid-template-columns:1fr 1fr}}
+.foot__brand{font-family:var(--display);font-size:46px;line-height:1;color:var(--cream);letter-spacing:.01em;text-transform:uppercase}
+.foot__brand .jp{display:block;font-family:var(--jp);font-size:14px;color:var(--yellow);letter-spacing:.1em;margin-top:8px;font-weight:900;text-transform:none}
+.foot__brand p{margin-top:14px;font-family:var(--sans);font-size:13px;line-height:1.55;color:rgba(245,236,212,.7);max-width:32ch;text-transform:none;letter-spacing:0;font-weight:400}
+.foot__col h5{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:rgba(245,236,212,.5);margin-bottom:14px;font-weight:700}
+.foot__col a{display:block;color:rgba(245,236,212,.85);padding:5px 0;font-size:13.5px;transition:color 220ms var(--ease-out),transform 220ms var(--ease-out)}
+.foot__col a:hover{color:var(--yellow);transform:translateX(4px)}
+.foot__wordmark{
+  font-family:var(--display);font-size:clamp(120px,28vw,520px);
+  line-height:1;letter-spacing:.005em;text-align:center;margin:28px 0 -.08em;color:var(--cream);user-select:none;
+  text-transform:uppercase;padding-top:.08em;overflow:hidden;
+}
+.foot__wordmark .it{font-family:var(--serif);font-style:italic;color:var(--red);text-transform:none}
+.foot__bottom{display:grid;grid-template-columns:1fr auto 1fr;gap:18px;align-items:center;padding-top:18px;font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:rgba(245,236,212,.55)}
+.foot__bottom > :nth-child(2){text-align:center}
+.foot__bottom > :nth-child(3){text-align:right}
+.foot__bottom .live::before{content:"";width:6px;height:6px;border-radius:50%;background:#7ed957;display:inline-block;margin-right:8px;animation:pulse 2.4s var(--ease-out) infinite}
+@media (max-width:760px){.foot__bottom{grid-template-columns:1fr}.foot__bottom > *{text-align:left !important}}
+
+/* progress bar */
+.progress{position:fixed;left:0;top:0;height:2px;width:0%;background:var(--red);z-index:101;transition:width 80ms linear}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity 600ms var(--ease-out),transform 700ms var(--ease-out)}
+.reveal.in{opacity:1;transform:none}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important}
+  .reveal{opacity:1;transform:none}
+  .hero__title .word{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+
+<!-- ============ FLOATING NAV ============ -->
+<header class="nav">
+  <a class="nav__brand" href="#top"><b>KÖRRA</b><sup>居</sup></a>
+  <nav class="nav__links" id="navLinks">
+    <span class="nav__indicator" id="navInd"></span>
+    <a href="#popular" class="pill">Polecane</a>
+    <a href="#menu" class="pill">Menu</a>
+    <a href="#wine" class="pill">Wino</a>
+    <a href="#atmo" class="pill">Sala</a>
+    <a href="#visit" class="pill">Wizyta</a>
+  </nav>
+  <div class="nav__right">
+    <span class="status-pill" id="statusPill"><span class="dot"></span><em id="statusBadge">otwarte</em></span>
+    <a class="cta-pill" href="#visit">Rezerwuj <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10m0 0L9 4m4 4l-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </div>
+</header>
+
+
+<main class="wrap" id="top">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="hero__lab">Asian bistro &amp; natural wine · Poznańska 11</div>
+    <h1 class="hero__title" data-headline>
+      <span class="word">Twoje</span>
+      <span class="word it">sąsiedzkie</span>
+      <span class="word">asian</span>
+      <span class="word">bistro</span>
+    </h1>
+
+    <div class="hero__plate">
+      <div class="hero__chopsticks"></div>
+    </div>
+
+    <div class="hero__cta">
+      <a class="cta-pill red" href="#visit">Zarezerwuj stolik <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10m0 0L9 4m4 4l-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="cta-pill ghost" href="#menu">Zobacz menu</a>
+    </div>
+
+    <div class="hero__seal" aria-hidden="true"></div>
+  </section>
+
+  <!-- ============ POPULAR DISHES ============ -->
+  <section class="popular" id="popular">
+    <div class="section-head">
+      <h2>Polecane <span class="it">dziś</span> z karty</h2>
+      <p class="lead">Trzy rzeczy, których nie pozwalamy zdjąć z karty — bo bez nich nie jest to KÖRRA. Reszta zmienia się co miesiąc.</p>
+    </div>
+
+    <div class="dishes">
+      <article class="dish">
+        <div class="dish__photo"><div class="dish__art gA"></div></div>
+        <span class="dish__badge red">★ Sygnatura</span>
+        <h3 class="dish__name">Tom Yum<br/>z krewetką<span class="jp">トムヤム</span></h3>
+        <p class="dish__ing"><b>Składniki:</b> krewetka tygrysia, pomidor malinowy, trawa cytrynowa, liście kaffiru, mleko kokosowe, świeże chili</p>
+        <p class="dish__price"><b>62 zł</b><small>do dzielenia · gorące</small></p>
+      </article>
+
+      <article class="dish">
+        <div class="dish__photo"><div class="dish__art gB"></div></div>
+        <span class="dish__badge">★ Sygnatura</span>
+        <h3 class="dish__name">Bao<br/>z tatarem<span class="jp">和牛包</span></h3>
+        <p class="dish__ing"><b>Składniki:</b> parowana bułka, polska wołowina krojona ręcznie, żółtko przepiórcze, ogórki w mirin, wasabi z chrzanu</p>
+        <p class="dish__price"><b>46 zł</b><small>2 sztuki · pierogowy refleks</small></p>
+      </article>
+
+      <article class="dish">
+        <div class="dish__photo"><div class="dish__art gF"></div></div>
+        <span class="dish__badge red">★ Sygnatura</span>
+        <h3 class="dish__name">Ramen<br/>wieczoru<span class="jp">ラーメン</span></h3>
+        <p class="dish__ing"><b>Składniki:</b> bulion 18 h z polskich kości, makaron robiony rano, garnitur zmienia się z dnia na dzień</p>
+        <p class="dish__price"><b>74 zł</b><small>limit · 12 misek dziennie</small></p>
+      </article>
+    </div>
+
+    <div style="text-align:center;margin-top:36px"><a class="cta-pill ghost" href="#menu">Zobacz całe menu (24 dania) →</a></div>
+  </section>
+
+  <!-- ============ VALUES STRIP ============ -->
+  <section class="values">
+    <div class="values__grid">
+      <div class="value">
+        <span class="ico">旬</span>
+        <h4>Świeże co dzień</h4>
+        <p>Ryba ze środy, gyoza z rana, warzywa od polskich rolników. Karta zmienia się co miesiąc.</p>
+      </div>
+      <div class="value">
+        <span class="ico">酒</span>
+        <h4>24 win naturalnych</h4>
+        <p>Wybór zmienia się co tydzień. Importerzy, którzy odwiedzają winnice osobiście.</p>
+      </div>
+      <div class="value">
+        <span class="ico">火</span>
+        <h4>Otwarta kuchnia</h4>
+        <p>Bar na 8 osób z widokiem na grill. Patrzysz, jak twoja gyoza wpada na ogień.</p>
+      </div>
+      <div class="value">
+        <span class="ico">家</span>
+        <h4>Sąsiedzka sala</h4>
+        <p>38 miejsc, akustyka pozwala rozmawiać przez stół na trzy osoby. Bez krzyku, bez tatami.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MENU ============ -->
+  <section class="menu" id="menu">
+    <div class="section-head">
+      <h2>Pełna <span class="it">karta</span></h2>
+      <p class="lead">Wszystko, co dziś jest w garnku. Małe do dzielenia, gorące do siebie, słodkie na koniec.</p>
+    </div>
+
+    <div class="menu__tabs">
+      <button class="pill active" data-cat="all">Wszystko</button>
+      <button class="pill" data-cat="m">Małe</button>
+      <button class="pill" data-cat="g">Główne</button>
+      <button class="pill" data-cat="s">Sygnatura</button>
+      <button class="pill" data-cat="d">Słodkie &amp; bar</button>
+    </div>
+
+    <div class="menu__list">
+      <div class="mitem"><span class="mitem__name">Edamame chili<span class="jp">枝豆</span><span class="tag v">Wege</span><span class="tag r">Ostre</span></span><span class="mitem__price">28 zł</span><p class="mitem__desc">Strączki w sosie z fermentowanego chili, czosnku i sezamu.</p></div>
+      <div class="mitem"><span class="mitem__name">Ogórek smażony<span class="jp">叩き胡瓜</span><span class="tag v">Wege</span></span><span class="mitem__price">34 zł</span><p class="mitem__desc">Stłuczony ogórek, sos sezamowy, prażony ryż, octopus furikake.</p></div>
+      <div class="mitem"><span class="mitem__name">Tatar z tuńczyka<span class="jp">鮪</span></span><span class="mitem__price">42 zł</span><p class="mitem__desc">Czysty bluefin, sos shoyu z dashi, awokado, prażone nori, chipsy z taro.</p></div>
+      <div class="mitem"><span class="mitem__name">Karaage z kurczaka<span class="jp">唐揚げ</span></span><span class="mitem__price">38 zł</span><p class="mitem__desc">Udo marynowane 24 h w sake, imbirze i soi. Mąka ryżowa, sos kewpie z yuzu kosho.</p></div>
+      <div class="mitem"><span class="mitem__name">Gyoza wieprzowo-grzybowa<span class="jp">焼き餃子</span><span class="tag">★ Sygnatura</span></span><span class="mitem__price">38 zł</span><p class="mitem__desc">Sześć sztuk z grilla, ponzu z yuzu, chrupiące szalotki, kolendra.</p></div>
+      <div class="mitem"><span class="mitem__name">Bao z tatarem<span class="jp">和牛包</span><span class="tag">★ Sygnatura</span></span><span class="mitem__price">46 zł</span><p class="mitem__desc">Parowana bułka, polska wołowina, żółtko przepiórcze, wasabi z chrzanu.</p></div>
+      <div class="mitem"><span class="mitem__name">Tom Yum z krewetką<span class="jp">トムヤム</span><span class="tag">★ Sygnatura</span><span class="tag r">Ostre</span></span><span class="mitem__price">62 zł</span><p class="mitem__desc">Klasyk z Bangkoku — krewetka tygrysia, kaffir, kokos, świeże chili.</p></div>
+      <div class="mitem"><span class="mitem__name">Ramen wieczoru<span class="jp">ラーメン</span><span class="tag">★ Sygnatura</span></span><span class="mitem__price">74 zł</span><p class="mitem__desc">Bulion 18 h z polskich kości, makaron robiony rano. Limit · 12 misek.</p></div>
+      <div class="mitem"><span class="mitem__name">Curry zielone, bakłażan<span class="jp">緑カレー</span><span class="tag v">Wege</span><span class="tag r">Ostre</span></span><span class="mitem__price">52 zł</span><p class="mitem__desc">Zielone chili, bakłażan, młody bambus, bazylia thai, ryż jaśminowy.</p></div>
+      <div class="mitem"><span class="mitem__name">Łosoś teriyaki, ryż<span class="jp">鮭</span></span><span class="mitem__price">66 zł</span><p class="mitem__desc">Łosoś z piecyka, glaza tare, ryż short-grain, marynowane warzywa.</p></div>
+      <div class="mitem"><span class="mitem__name">Char siu z polskiej szyi<span class="jp">叉焼</span></span><span class="mitem__price">58 zł</span><p class="mitem__desc">Wieprzowa szyja konfitowana 6 h, miód-soja-pięć smaków, pak choi.</p></div>
+      <div class="mitem"><span class="mitem__name">Mapo tofu<span class="jp">麻婆豆腐</span><span class="tag r">Bardzo ostre</span></span><span class="mitem__price">48 zł</span><p class="mitem__desc">Klasyk Sichuan — tofu, doubanjiang, mielona wieprzowina, pieprz syczuański.</p></div>
+      <div class="mitem"><span class="mitem__name">Lody z miso<span class="jp">味噌</span></span><span class="mitem__price">26 zł</span><p class="mitem__desc">Karmel z miso shiro, sól z Maldonu, kruszony piernik. Słodkie, słone, niepokojące.</p></div>
+      <div class="mitem"><span class="mitem__name">Mochi z matchą</span><span class="mitem__price">22 zł</span><p class="mitem__desc">Trzy kulki ryżowe, lody matcha, syrop z czerwonej fasoli azuki.</p></div>
+      <div class="mitem"><span class="mitem__name">Sake highball<span class="jp">ハイボール</span></span><span class="mitem__price">26 zł</span><p class="mitem__desc">Sake junmai, soda, lód, plasterek shiso. Bardzo orzeźwiający.</p></div>
+      <div class="mitem"><span class="mitem__name">Yuzu sour</span><span class="mitem__price">32 zł</span><p class="mitem__desc">Gin, yuzu, miód kasztanowy, białko, lód.</p></div>
+    </div>
+  </section>
+
+  <!-- ============ REVIEWS ============ -->
+  <section class="reviews">
+    <div class="section-head">
+      <h2>Co mówią <span class="it">goście</span></h2>
+      <p class="lead">★ 4.7/5 · 38 recenzji w Google, Tripadvisor i lokalnej prasie.</p>
+    </div>
+
+    <div class="review-rail" aria-label="Opinie gości">
+      <div class="review-track">
+        <article class="review"><span class="stars">★★★★★</span><p>„Korra na Poznańskiej miesza azjatyckie smaki z warszawskim cool — niezapomniany shrimp tom yum i jedna z najciekawszych kart wina naturalnego w mieście."</p><div class="who"><span class="ava">WI</span><div><b>Warsaw Insider</b><small>recenzja · 03.2026</small></div></div></article>
+        <article class="review"><span class="stars">★★★★★</span><p>„Wpadłem sam, siedziałem przy barze, gadałem z kucharzem o tym, gdzie kupują grzyby. Wino z Loary, ramen z Krakowa. Wracam co tydzień."</p><div class="who"><span class="ava r">JK</span><div><b>Jakub K.</b><small>Google · 5/5</small></div></div></article>
+        <article class="review"><span class="stars">★★★★★</span><p>„Bao z tatarem — najlepsze, co w Warszawie zrobiono z polskiej wołowiny. Sommelier dobrał coś, czego nie znałam. Sala ciepła, ludzie cisi."</p><div class="who"><span class="ava g">MR</span><div><b>Maria R.</b><small>Tripadvisor · 5/5</small></div></div></article>
+        <article class="review"><span class="stars">★★★★½</span><p>„Karta wina jak booklet — 24 butelki, każda z opisem. Pet-nat z Loary podany w prawym kieliszku. Dawno nie czułem się tak w domu poza domem."</p><div class="who"><span class="ava">PT</span><div><b>Piotr T.</b><small>Foodie.pl · 9/10</small></div></div></article>
+        <article class="review"><span class="stars">★★★★★</span><p>„Przyszliśmy w siódemkę bez rezerwacji — wcisnęli nas na bar, dorzucili wina od szefa. Tom yum jak terapia po długim tygodniu."</p><div class="who"><span class="ava g">AL</span><div><b>Aleksandra L.</b><small>Instagram · @ala.eats</small></div></div></article>
+        <article class="review" aria-hidden="true"><span class="stars">★★★★★</span><p>„Korra na Poznańskiej miesza azjatyckie smaki z warszawskim cool — niezapomniany shrimp tom yum i jedna z najciekawszych kart wina naturalnego w mieście."</p><div class="who"><span class="ava">WI</span><div><b>Warsaw Insider</b><small>recenzja · 03.2026</small></div></div></article>
+        <article class="review" aria-hidden="true"><span class="stars">★★★★★</span><p>„Wpadłem sam, siedziałem przy barze, gadałem z kucharzem o tym, gdzie kupują grzyby. Wino z Loary, ramen z Krakowa. Wracam co tydzień."</p><div class="who"><span class="ava r">JK</span><div><b>Jakub K.</b><small>Google · 5/5</small></div></div></article>
+        <article class="review" aria-hidden="true"><span class="stars">★★★★★</span><p>„Bao z tatarem — najlepsze, co w Warszawie zrobiono z polskiej wołowiny. Sommelier dobrał coś, czego nie znałam. Sala ciepła, ludzie cisi."</p><div class="who"><span class="ava g">MR</span><div><b>Maria R.</b><small>Tripadvisor · 5/5</small></div></div></article>
+        <article class="review" aria-hidden="true"><span class="stars">★★★★½</span><p>„Karta wina jak booklet — 24 butelki, każda z opisem. Pet-nat z Loary podany w prawym kieliszku. Dawno nie czułem się tak w domu poza domem."</p><div class="who"><span class="ava">PT</span><div><b>Piotr T.</b><small>Foodie.pl · 9/10</small></div></div></article>
+        <article class="review" aria-hidden="true"><span class="stars">★★★★★</span><p>„Przyszliśmy w siódemkę bez rezerwacji — wcisnęli nas na bar, dorzucili wina od szefa. Tom yum jak terapia po długim tygodniu."</p><div class="who"><span class="ava g">AL</span><div><b>Aleksandra L.</b><small>Instagram · @ala.eats</small></div></div></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WINE ============ -->
+  <section class="wine" id="wine">
+    <div class="section-head">
+      <h2>Karta <span class="it">wina</span></h2>
+      <p class="lead">Tylko butelki, których nie ma w supermarkecie. Pet-naty, skin contacty, lokalne polskie. Wybór małe i się zmienia.</p>
+    </div>
+
+    <div class="wine__main">
+      <div class="wine__viz" id="bottleViz">
+        <div class="bottle" id="bottle">
+          <div class="bottle__sticker">自然</div>
+          <div class="bottle__label">
+            <span class="jp">自然派 ・ Pet-Nat</span>
+            <span class="name">Le Renard<br/>Sauvage</span>
+            <span class="meta">2023 · Loire · 11.5%</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="wine__info">
+        <span class="label">★ Karta tygodnia</span>
+        <h3>Pet-Nat <span class="it">Le Renard</span> Sauvage</h3>
+        <p>Niefiltrowany pet-nat z Doliny Loary. Drożdżowe pieczywo, biały kwiat, nuta limonki. Pasuje do gyozy, do tatara, do pierwszego kieliszka i do ostatniego.</p>
+        <div class="wine__notes">
+          <div>Region<b>Loire, FR</b></div>
+          <div>Szczep<b>Chenin blanc</b></div>
+          <div>Rocznik<b>2023</b></div>
+          <div>Alkohol<b>11.5%</b></div>
+        </div>
+        <div class="wine__price">Kieliszek <b>38 zł</b></div>
+        <div class="wine__price" style="background:var(--cream-2)">Butelka <b style="color:var(--ink)">220 zł</b></div>
+      </div>
+    </div>
+
+    <div class="wine__rail" id="wineRail">
+      <article class="winecard"><span class="country">Włochy · Etna</span><h4>Cosmo <em>di Russo</em></h4><p class="style">Czerwone z nerello mascalese 2022. Wulkan, dym, czerwona porzeczka.</p><div class="price"><span>kieliszek</span><b>42 zł</b></div></article>
+      <article class="winecard"><span class="country">Słowenia</span><h4>Batič <em>Pinela</em></h4><p class="style">Skin contact 2021. Brzoskwinia, herbata earl grey, słona morska.</p><div class="price"><span>kieliszek</span><b>46 zł</b></div></article>
+      <article class="winecard"><span class="country">Niemcy · Mosel</span><h4>Weiser <em>Künstler</em></h4><p class="style">Riesling trocken 2022. Łupek, jabłko, mineralność.</p><div class="price"><span>kieliszek</span><b>40 zł</b></div></article>
+      <article class="winecard"><span class="country">Gruzja</span><h4>Pheasant's <em>Tears</em></h4><p class="style">Rkatsiteli qvevri 2021. Bursztyn, suszone morele, czarna herbata.</p><div class="price"><span>kieliszek</span><b>44 zł</b></div></article>
+      <article class="winecard"><span class="country">Austria</span><h4>Claus <em>Preisinger</em></h4><p class="style">Blaufränkisch 2022. Wiśnia, pieprz, lekka skóra, długi oddech.</p><div class="price"><span>kieliszek</span><b>48 zł</b></div></article>
+      <article class="winecard"><span class="country">Polska · Małopolska</span><h4>Winnica <em>Turnau</em></h4><p class="style">Solaris 2023. Lokalny pet-nat — mango, limonka, polskie jabłko.</p><div class="price"><span>kieliszek</span><b>32 zł</b></div></article>
+      <article class="winecard"><span class="country">Czechy · Morawy</span><h4>Dobrá <em>Vinice</em></h4><p class="style">Riesling sur lie 2023. Limonka, miód, drożdże, długi finisz.</p><div class="price"><span>kieliszek</span><b>34 zł</b></div></article>
+      <article class="winecard"><span class="country">Francja · Jura</span><h4>Domaine <em>de l'Octavin</em></h4><p class="style">Savagnin 2021. Sól, orzech, długie ouillage. Dla cierpliwych.</p><div class="price"><span>kieliszek</span><b>52 zł</b></div></article>
+    </div>
+  </section>
+
+  <!-- ============ ATMOSPHERE ============ -->
+  <section class="atmo" id="atmo">
+    <div class="section-head">
+      <h2>Sala &amp; <span class="it">atmosfera</span></h2>
+      <p class="lead">Stalowe kratownice, anime panele, otwarta kuchnia. 38 miejsc + bar na 8. Sezonowo otwarty ogród.</p>
+    </div>
+
+    <div class="atmo__sticker">居酒屋<br/>OPEN<br/>LATE</div>
+
+    <div class="atmo__grid">
+      <div class="atmo__cell a-1"><div class="ph gA"></div><span class="cap">Sala główna<small>01 · 38 miejsc</small></span></div>
+      <div class="atmo__cell a-2"><div class="ph gB"></div><span class="cap">Bar &amp; gyoza grill<small>02 · 8 miejsc</small></span></div>
+      <div class="atmo__cell a-3"><div class="ph gC"></div><span class="cap">Otwarta kuchnia<small>03 · widok na ogień</small></span></div>
+      <div class="atmo__cell a-4"><div class="ph gD"></div><span class="cap">Piwnica winna<small>04 · 24 butelek</small></span></div>
+      <div class="atmo__cell a-5"><div class="ph gE"></div><span class="cap">Anime panele<small>05 · ściany</small></span></div>
+      <div class="atmo__cell a-6"><div class="ph gG"></div><span class="cap">Ogród<small>06 · maj – wrzesień</small></span></div>
+    </div>
+  </section>
+
+  <!-- ============ VISIT ============ -->
+  <section class="visit" id="visit">
+    <div class="section-head">
+      <h2>Wpadnij na <span class="it">stolik</span></h2>
+      <p class="lead">Rezerwacja online, telefonem albo wpadasz na bar bez umawiania. Wybór twój.</p>
+    </div>
+
+    <div class="visit__grid">
+      <div class="vc">
+        <h3>Adres &amp; <span class="it">kontakt</span></h3>
+        <div class="fact"><span class="k">Adres</span><span class="v">Poznańska 11<small>00-680 Warszawa, Śródmieście</small></span></div>
+        <div class="fact"><span class="k">Telefon</span><span class="v">+48 22 000 00 00<small>codziennie 12:00 – 22:00</small></span></div>
+        <div class="fact"><span class="k">E-mail</span><span class="v">hej@korra.warsaw<small>na rezerwacje grupowe</small></span></div>
+        <div class="fact"><span class="k">Wydarzenia</span><span class="v">do 56 osób<small>full venue, prywatne kolacje</small></span></div>
+        <div class="map" aria-hidden="true"></div>
+      </div>
+
+      <div class="vc">
+        <h3>Godziny &amp; <span class="it">rezerwacja</span></h3>
+        <div class="hours">
+          <div class="hr" data-day="1"><span class="day">Poniedziałek</span><span>nieczynne</span></div>
+          <div class="hr" data-day="2"><span class="day">Wtorek</span><span>17:00 – 23:00</span></div>
+          <div class="hr" data-day="3"><span class="day">Środa</span><span>17:00 – 23:00</span></div>
+          <div class="hr" data-day="4"><span class="day">Czwartek</span><span>17:00 – 23:00 · 50% drugi kieliszek</span></div>
+          <div class="hr" data-day="5"><span class="day">Piątek</span><span>17:00 – 00:00</span></div>
+          <div class="hr" data-day="6"><span class="day">Sobota</span><span>13:00 – 00:00 · long night</span></div>
+          <div class="hr" data-day="0"><span class="day">Niedziela</span><span>13:00 – 22:00</span></div>
+        </div>
+        <p style="font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-faint);font-weight:500">Bar (8 miejsc) — bez rezerwacji, walk-in. Stolik 2-4 — online lub tel. Stolik 5-8 — tylko tel., 24 h wcześniej.</p>
+        <a class="cta-pill red" href="#" style="align-self:flex-start;margin-top:auto">Zarezerwuj teraz <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10m0 0L9 4m4 4l-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ NEWSLETTER ============ -->
+  <section class="newsletter">
+    <h2>Co miesiąc <span class="it">co</span> nowego w garnku</h2>
+    <p>Krótki newsletter z nową kartą, nową winną dostawą i datami zamkniętych kolacji. Bez spamu, bez "promocji" — po prostu, co dziś gotujemy.</p>
+    <form class="news-form" onsubmit="event.preventDefault();this.querySelector('input').value='';this.querySelector('button').textContent='Dzięki!'">
+      <input type="email" placeholder="twój@email.pl" required />
+      <button type="submit">Zapisz mnie</button>
+    </form>
+  </section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="foot">
+  <div class="foot__top">
+    <div class="foot__brand">
+      KÖRRA
+      <span class="jp">居酒屋 · 2024</span>
+      <p>Twoje sąsiedzkie asian bistro &amp; natural wine. Schowani na Poznańskiej 11 w Warszawie.</p>
+    </div>
+    <div class="foot__col">
+      <h5>Karta</h5>
+      <a href="#popular">Polecane</a>
+      <a href="#menu">Pełne menu</a>
+      <a href="#wine">Wino</a>
+      <a href="#wine">Sake &amp; bar</a>
+    </div>
+    <div class="foot__col">
+      <h5>Wizyta</h5>
+      <a href="#visit">Rezerwacje</a>
+      <a href="#visit">Godziny</a>
+      <a href="#visit">Wydarzenia</a>
+      <a href="#visit">Bony prezentowe</a>
+    </div>
+    <div class="foot__col">
+      <h5>Społeczność</h5>
+      <a href="https://www.instagram.com/korra.warsaw/" target="_blank" rel="noopener">Instagram ↗</a>
+      <a href="#">Facebook ↗</a>
+      <a href="#">Newsletter</a>
+      <a href="#">Press &amp; współpraca</a>
+    </div>
+  </div>
+
+  <div class="foot__wordmark" aria-hidden="true">KÖ<span class="it">RR</span>A</div>
+
+  <div class="foot__bottom">
+    <span>© 2026 KÖRRA · Poznańska 11, Warszawa</span>
+    <span class="live">Sala — <span id="footStatus">otwarta teraz</span></span>
+    <span>Witryna: spec demo · v.05</span>
+  </div>
+</footer>
+
+<script>
+/* progress */
+(()=>{const p=document.getElementById('progress');const f=()=>p.style.width=(scrollY/(document.documentElement.scrollHeight-innerHeight))*100+'%';f();addEventListener('scroll',f,{passive:true})})();
+
+/* hero stagger */
+(()=>{document.querySelectorAll('[data-headline]').forEach(h=>{const w=h.querySelectorAll('.word');const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){w.forEach((x,i)=>setTimeout(()=>x.classList.add('in'),i*70));io.disconnect()}})},{threshold:.2});io.observe(h)})})();
+
+/* reveal */
+(()=>{const els=document.querySelectorAll('.reveal');const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting||e.intersectionRatio>0){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:[0,.05,.15],rootMargin:'0px 0px -6% 0px'});els.forEach(e=>io.observe(e))})();
+
+/* clock + status */
+(()=>{
+  const HOURS={1:null,2:[17,23],3:[17,23],4:[17,23],5:[17,24],6:[13,24],0:[13,22]};
+  const tick=()=>{
+    const n=new Date();
+    const day=n.getDay(),r=HOURS[day],open=r&&n.getHours()>=r[0]&&n.getHours()<r[1];
+    const sb=document.getElementById('statusBadge');if(sb)sb.textContent=open?'otwarte':'zamknięte';
+    const sp=document.getElementById('statusPill');if(sp)sp.dataset.open=open?'1':'0';
+    const fs=document.getElementById('footStatus');if(fs)fs.textContent=open?'otwarta teraz':'wracamy wkrótce';
+    document.querySelectorAll('.hr[data-day]').forEach(x=>x.classList.toggle('today',Number(x.dataset.day)===day));
+  };
+  tick();setInterval(tick,30000);
+})();
+
+/* nav indicator */
+(()=>{
+  const wrap=document.getElementById('navLinks'),ind=document.getElementById('navInd');
+  if(!wrap||!ind)return;
+  const move=a=>{const r=a.getBoundingClientRect(),nr=wrap.getBoundingClientRect();ind.style.width=`${r.width}px`;ind.style.transform=`translate(${r.left-nr.left}px,-50%)`;ind.style.opacity='1'};
+  wrap.querySelectorAll('.pill').forEach(a=>a.addEventListener('pointerenter',()=>move(a)));
+  wrap.addEventListener('pointerleave',()=>{ind.style.opacity='0'});
+})();
+
+/* bottle tilt */
+(()=>{const w=document.getElementById('bottleViz'),b=document.getElementById('bottle');if(!w||!b)return;let rx=0,ry=0,trx=0,try_=0;w.addEventListener('pointermove',e=>{const r=w.getBoundingClientRect();const px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;trx=-py*14;try_=px*18});w.addEventListener('pointerleave',()=>{trx=0;try_=0});(function loop(){rx+=(trx-rx)*.08;ry+=(try_-ry)*.08;b.style.transform=`perspective(1200px) rotateX(${rx}deg) rotateY(${ry}deg)`;requestAnimationFrame(loop)})()})();
+
+/* wine rail drag scroll */
+(()=>{['wineRail'].forEach(id=>{const r=document.getElementById(id);if(!r)return;let d=false,sx=0,ss=0;r.addEventListener('pointerdown',e=>{d=true;sx=e.clientX;ss=r.scrollLeft;r.setPointerCapture(e.pointerId);r.style.scrollSnapType='none'});r.addEventListener('pointermove',e=>{if(!d)return;r.scrollLeft=ss-(e.clientX-sx)*1.4});const u=()=>{d=false;r.style.scrollSnapType='x mandatory'};r.addEventListener('pointerup',u);r.addEventListener('pointercancel',u);r.addEventListener('pointerleave',u);r.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){r.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false})})})();
+
+/* menu tabs */
+(()=>{const tabs=document.querySelectorAll('.menu__tabs .pill');tabs.forEach(t=>t.addEventListener('click',()=>{tabs.forEach(x=>x.classList.remove('active'));t.classList.add('active')}))})();
+</script>
+</body>
+</html>
